@@ -1,0 +1,845 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Happy Birthday, My Love 🎀</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background:
+        radial-gradient(circle at top left, #ffd6e7, transparent 30%),
+        radial-gradient(circle at bottom right, #d9ccff, transparent 30%),
+        linear-gradient(135deg, #ff8fab, #ffc2d1, #cdb4db);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* =========================
+       OPENING
+    ========================= */
+
+    #opening {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 25px;
+      background:
+        linear-gradient(135deg, #ff758f, #ff9ebb, #b89be8);
+      transition: 1s;
+    }
+
+    .opening-box {
+      width: 100%;
+      max-width: 450px;
+      text-align: center;
+      padding: 40px 25px;
+      border-radius: 35px;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.4);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 25px 70px rgba(92, 35, 76, .3);
+      animation: muncul 1s ease;
+    }
+
+    .gift {
+      font-size: 85px;
+      animation: giftBounce 1.5s infinite;
+    }
+
+    @keyframes giftBounce {
+      0%, 100% {
+        transform: translateY(0) rotate(-4deg);
+      }
+
+      50% {
+        transform: translateY(-12px) rotate(4deg);
+      }
+    }
+
+    .opening-box h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 35px;
+      margin: 15px 0;
+    }
+
+    .opening-box p {
+      font-size: 14px;
+      line-height: 1.7;
+      opacity: .9;
+      margin-bottom: 25px;
+    }
+
+    .main-btn {
+      border: none;
+      padding: 15px 30px;
+      border-radius: 50px;
+      background: white;
+      color: #f05b87;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .3s;
+      box-shadow: 0 10px 30px rgba(0,0,0,.18);
+    }
+
+    .main-btn:hover {
+      transform: scale(1.08) translateY(-3px);
+    }
+
+    /* =========================
+       MAIN
+    ========================= */
+
+    #main {
+      display: none;
+      padding: 70px 20px;
+      animation: muncul 1s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .hero .cake {
+      font-size: 90px;
+      animation: cake 2s infinite;
+    }
+
+    @keyframes cake {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
+    .hero h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 45px;
+      margin: 15px 0;
+      text-shadow: 0 5px 20px rgba(100,30,80,.2);
+    }
+
+    .hero p {
+      font-size: 15px;
+      opacity: .9;
+    }
+
+    /* =========================
+       CARD
+    ========================= */
+
+    .glass-card {
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.35);
+      backdrop-filter: blur(15px);
+      border-radius: 30px;
+      padding: 30px;
+      margin-bottom: 35px;
+      box-shadow: 0 20px 60px rgba(90,40,80,.15);
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Pacifico', cursive;
+      font-size: 28px;
+      margin-bottom: 25px;
+    }
+
+    /* =========================
+       PHOTO GALLERY
+    ========================= */
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      padding: 10px;
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 10px 10px 20px;
+      color: #555;
+      box-shadow: 0 12px 25px rgba(0,0,0,.18);
+      transition: .4s;
+      transform: rotate(-3deg);
+    }
+
+    .polaroid:nth-child(2) {
+      transform: rotate(4deg);
+    }
+
+    .polaroid:nth-child(3) {
+      transform: rotate(3deg);
+    }
+
+    .polaroid:nth-child(4) {
+      transform: rotate(-4deg);
+    }
+
+    .polaroid:nth-child(5) {
+      transform: rotate(-2deg);
+    }
+
+    .polaroid:nth-child(6) {
+      transform: rotate(4deg);
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.06);
+      z-index: 5;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .polaroid p {
+      text-align: center;
+      font-family: 'Pacifico', cursive;
+      font-size: 14px;
+    }
+
+    /* =========================
+       LETTER
+    ========================= */
+
+    .letter {
+      background: rgba(255,255,255,.14);
+      border-radius: 25px;
+      padding: 25px;
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    .letter p {
+      margin-bottom: 15px;
+    }
+
+    .letter .center {
+      text-align: center;
+    }
+
+    .big-love {
+      text-align: center;
+      font-size: 40px;
+      margin: 20px 0;
+    }
+
+    .signature {
+      text-align: right;
+      font-style: italic;
+      margin-top: 25px;
+    }
+
+    /* =========================
+       REASONS
+    ========================= */
+
+    .reasons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .reason {
+      text-align: center;
+      padding: 20px 10px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.13);
+      transition: .3s;
+    }
+
+    .reason:hover {
+      transform: translateY(-7px);
+      background: rgba(255,255,255,.22);
+    }
+
+    .reason .icon {
+      font-size: 35px;
+      margin-bottom: 10px;
+    }
+
+    .reason p {
+      font-size: 12px;
+    }
+
+    /* =========================
+       SECRET BUTTON
+    ========================= */
+
+    .secret-area {
+      text-align: center;
+    }
+
+    .secret-message {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.17);
+      animation: muncul .7s ease;
+      line-height: 1.8;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      text-align: center;
+      padding: 30px 10px;
+      font-size: 12px;
+      opacity: .7;
+    }
+
+    /* =========================
+       ANIMATIONS
+    ========================= */
+
+    @keyframes muncul {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .floating {
+      position: fixed;
+      bottom: -50px;
+      pointer-events: none;
+      z-index: 50;
+      animation: naik linear forwards;
+    }
+
+    @keyframes naik {
+      from {
+        transform: translateY(0) rotate(0);
+        opacity: 1;
+      }
+
+      to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .confetti {
+      position: fixed;
+      top: -20px;
+      width: 9px;
+      height: 14px;
+      z-index: 200;
+      pointer-events: none;
+      animation: jatuh linear forwards;
+    }
+
+    @keyframes jatuh {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+      }
+    }
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media (max-width: 600px) {
+
+      #main {
+        padding: 45px 15px;
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      .gallery {
+        gap: 15px;
+        padding: 3px;
+      }
+
+      .polaroid img {
+        height: 160px;
+      }
+
+      .glass-card {
+        padding: 20px;
+      }
+
+      .reasons {
+        grid-template-columns: 1fr;
+      }
+
+      .letter {
+        font-size: 14px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================
+       OPENING
+  ========================= -->
+
+  <div id="opening">
+
+    <div class="opening-box">
+
+      <div class="gift">🎁</div>
+
+      <h1>Hey, Birthday Serasayang! 🎀</h1>
+
+      <p>
+        Ada hadiah kecil buat kamu...
+        <br>
+        Isinya cuma cinta dan ucapan dari avel aja.
+      </p>
+
+      <button class="main-btn" onclick="openWebsite()">
+        💗 Buka Hadiah
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       MAIN WEBSITE
+  ========================= -->
+
+  <main id="main">
+
+    <div class="container">
+
+      <!-- HERO -->
+
+      <section class="hero">
+
+        <div class="cake">🎂</div>
+
+        <h1>
+          Happy Birthday, Sayang! 💗
+        </h1>
+
+        <p>
+          Today is all about you, my favorite human. 🎀
+        </p>
+
+      </section>
+
+
+      <!-- PHOTO -->
+
+      <section class="glass-card">
+
+        <div class="section-title">
+          Our Little Memories 📸
+        </div>
+
+        <div class="gallery">
+
+          <!-- GANTI NAMA FILE FOTO DI SINI -->
+
+          <div class="polaroid">
+            <img src="https://i.pinimg.com/736x/de/75/3e/de753e62435959c57779997d83381dad.jpg" alt="Memory 1">
+            <p>my favorite person 💗</p>
+          </div>
+
+          <div class="polaroid">
+            <img src="https://i.pinimg.com/736x/19/fa/6e/19fa6e261a8acc26d05cf543f539712d.jpg" alt="Memory 2">
+            <p>cutieee 🎀</p>
+          </div>
+
+          <div class="polaroid">
+            <img src="https://i.pinimg.com/1200x/21/f4/a7/21f4a73e624df0af9111f4a69cd0b9ec.jpg" alt="Memory 3">
+            <p>our little moment 🌷</p>
+          </div>
+
+          <div class="polaroid">
+            <img src="https://i.pinimg.com/736x/74/44/d4/7444d4cda6f95a9e54a59cc5b0d9bbec.jpg" alt="Memory 4">
+            <p>always you ❤️</p>
+          </div>
+
+          <div class="polaroid">
+            <img src="https://i.pinimg.com/736x/bc/cf/19/bccf196e50b98233f20eb3cbf0004eb9.jpg" alt="Memory 5">
+            <p>pretty girl 🥺</p>
+          </div>
+
+          <div class="polaroid">
+            <img src="https://i.pinimg.com/736x/04/14/f2/0414f2eccd580c90c2cde642022829bb.jpg" alt="Memory 6">
+            <p>my happiness 💕</p>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- LETTER -->
+
+      <section class="glass-card">
+
+        <div class="section-title">
+          A Little Letter For You 💌
+        </div>
+
+        <div class="letter">
+
+          <p>
+            Haii, birthday seraaa! 🥳
+          </p>
+
+          <p>
+            Selamat ulang tahun yaa, sayang.
+            Hari ini resmi bertambah satu angka lagi
+            di umur kamu. Jangan sedih...
+            kamu always terbaik, Terimakasih sera
+            selalu ada buat avell.💗
+          </p>
+
+          <p>
+            Aku cuma mau bilang terima kasih karena
+            kamu sudah hadir dan menjadi salah satu
+            hal paling menyenangkan dalam hidupku.
+          </p>
+
+          <p>
+            Semoga di umur yang baru ini,
+            kamu selalu diberikan kesehatan,
+            kebahagiaan, rezeki yang banyak,
+            dan semua hal baik yang kamu inginkan.
+          </p>
+
+          <p>
+            Kalau suatu hari kamu merasa capek,
+            ingat kalau ada seseorang yang selalu
+            percaya sama kamu dan selalu mendukung kamu.
+          </p>
+
+          <div class="big-love">
+            💗
+          </div>
+
+          <p class="center">
+            <b>
+              Jangan berubah jadi orang lain ya.
+              Tetap jadi kamu yang aku kenal,
+              karena versi kamu yang sekarang
+              sudah lebih dari cukup.
+            </b>
+          </p>
+
+          <p class="center">
+            Happy Birthday, my favorite girl! 🎂🎀
+          </p>
+
+          <div class="signature">
+            With lots of love,<br>
+            <b>Your Favorite Person ❤️</b>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- REASONS -->
+
+      <section class="glass-card">
+
+        <div class="section-title">
+          Why You're My Favorite? 🥺
+        </div>
+
+        <div class="reasons">
+
+          <div class="reason">
+            <div class="icon">🌷</div>
+            <p>
+              Kamu selalu berhasil bikin hari
+              biasa jadi terasa spesial.
+            </p>
+          </div>
+
+          <div class="reason">
+            <div class="icon">😂</div>
+            <p>
+              Kamu adalah favpers avell terbaik
+              untuk ketawa nggak jelas dan senyum selalu.
+            </p>
+          </div>
+
+          <div class="reason">
+            <div class="icon">❤️</div>
+            <p>
+              Karena sesederhana itu...
+              aku nyaman sama kamu.
+            </p>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- SECRET -->
+
+      <section class="glass-card secret-area">
+
+        <div class="section-title">
+          One More Thing... 👀
+        </div>
+
+        <button class="main-btn" onclick="showSecret()">
+          🎀 Klik Ini
+        </button>
+
+        <div id="secretMessage" class="secret-message">
+
+          <h3>Surprise! 💗</h3>
+
+          <br>
+
+          <p>
+            Kalau kamu sudah sampai sini,
+            berarti kamu berhasil menyelesaikan
+            birthday surprise ini.
+          </p>
+
+          <br>
+
+          <p>
+            Jadi hadiahnya adalah...
+          </p>
+
+          <br>
+
+          <div style="font-size:45px;">
+            🫵🏻 + ❤️ + 🫵🏻
+          </div>
+
+          <br>
+
+          <p>
+            <b>
+              Kamu harus tetap bahagia,
+              karena senyum kamu itu favoritku. 🎀
+            </b>
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <footer>
+        Made with ❤️, cake 🎂 and a little bit of silliness.
+        <br><br>
+        Happy Birthday, beautiful! 🎀
+      </footer>
+
+    </div>
+
+  </main>
+
+
+  <script>
+
+    /* =========================
+       OPEN WEBSITE
+    ========================= */
+
+    function openWebsite() {
+
+      const opening = document.getElementById("opening");
+      const main = document.getElementById("main");
+
+      opening.style.opacity = "0";
+
+      setTimeout(() => {
+
+        opening.style.display = "none";
+        main.style.display = "block";
+
+        startHearts();
+        confettiParty();
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+
+      }, 900);
+    }
+
+
+    /* =========================
+       SECRET MESSAGE
+    ========================= */
+
+    function showSecret() {
+
+      const secret =
+        document.getElementById("secretMessage");
+
+      secret.style.display = "block";
+
+      confettiParty();
+
+      secret.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }
+
+
+    /* =========================
+       FLOATING HEARTS
+    ========================= */
+
+    function createHeart() {
+
+      const heart =
+        document.createElement("div");
+
+      heart.className = "floating";
+
+      const emojis = [
+        "❤️",
+        "💕",
+        "💗",
+        "💖",
+        "💘",
+        "🎀",
+        "🌷"
+      ];
+
+      heart.innerHTML =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+      heart.style.left =
+        Math.random() * 100 + "vw";
+
+      heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+      heart.style.animationDuration =
+        (4 + Math.random() * 5) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 9000);
+    }
+
+
+    function startHearts() {
+
+      setInterval(() => {
+        createHeart();
+      }, 1200);
+
+    }
+
+
+    /* =========================
+       CONFETTI
+    ========================= */
+
+    function createConfetti() {
+
+      const confetti =
+        document.createElement("div");
+
+      confetti.className = "confetti";
+
+      const colors = [
+        "#ff4f81",
+        "#ffffff",
+        "#ffd166",
+        "#a78bfa",
+        "#7dd3fc",
+        "#ff9fba"
+      ];
+
+      confetti.style.background =
+        colors[
+          Math.floor(Math.random() * colors.length)
+        ];
+
+      confetti.style.left =
+        Math.random() * 100 + "vw";
+
+      confetti.style.animationDuration =
+        (2 + Math.random() * 4) + "s";
+
+      confetti.style.transform =
+        `rotate(${Math.random() * 360}deg)`;
+
+      document.body.appendChild(confetti);
+
+      setTimeout(() => {
+        confetti.remove();
+      }, 6000);
+    }
+
+
+    function confettiParty() {
+
+      for (let i = 0; i < 120; i++) {
+
+        setTimeout(() => {
+          createConfetti();
+        }, i * 15);
+
+      }
+
+    }
+  </script>
+</body>
+</html>
